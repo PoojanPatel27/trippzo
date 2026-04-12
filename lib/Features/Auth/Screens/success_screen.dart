@@ -1,9 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:trippzo/Core/Constants/colors.dart';
+import 'package:trippzo/Features/AddTrip/Screens/add_trip.dart';
 import 'package:trippzo/common/widgets/custom_text.dart';
 
-class SuccessScreen extends StatelessWidget {
+class SuccessScreen extends StatefulWidget {
   const SuccessScreen({super.key});
+
+  @override
+  State<SuccessScreen> createState() => _SuccessScreenState();
+}
+
+
+class _SuccessScreenState extends State<SuccessScreen> {
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+
+    Future.delayed(Duration(seconds: 3),(){
+      Navigator.push(context, MaterialPageRoute(builder: (context) => AddTrip(),));
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

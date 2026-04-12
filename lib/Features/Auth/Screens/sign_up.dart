@@ -87,7 +87,7 @@ class SignUp extends StatelessWidget{
               CustomButton(
                 text: "Sign Up",
                 onPressed: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => OtpVerification(),));
+                  Navigator.push(context, MaterialPageRoute(builder: (context) => OtpVerification()));
                 },
               ),
 

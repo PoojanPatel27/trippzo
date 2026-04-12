@@ -56,7 +56,7 @@ class OtpVerification extends StatelessWidget {
                   horizontal: 20,
                   vertical: 30,
                 ),
-                decoration:  BoxDecoration(
+                decoration: BoxDecoration(
                   color: Colors.lightBlueAccent.shade200,
                   borderRadius: BorderRadius.only(
                     topLeft: Radius.circular(40),
@@ -106,7 +106,12 @@ class OtpVerification extends StatelessWidget {
                       height: 55,
                       child: ElevatedButton(
                         onPressed: () {
-                          Navigator.push(context, MaterialPageRoute(builder: (context) => SuccessScreen()));
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => SuccessScreen(),
+                            ),
+                          );
                         },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.white,
