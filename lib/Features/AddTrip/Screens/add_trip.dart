@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_contacts/flutter_contacts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:slide_to_act/slide_to_act.dart';
 import 'package:trippzo/Features/AddTrip/Screens/select_date.dart';
 import 'package:trippzo/Features/AddTrip/Screens/select_destination.dart';
 import 'package:trippzo/common/widgets/custom_text.dart';
 import 'package:trippzo/core/constants/colors.dart';
+import 'package:trippzo/main.dart';
 import '../../../Common/Widgets/cutom_back_button1.dart';
+import '../../TripDashboard/Screens/expense.dart';
 import '../Widgets/trip_input_title.dart';
 import 'add_members_screen.dart';
 
@@ -287,13 +290,39 @@ class _AddTripState extends State<AddTrip> {
                           fontWeight: FontWeight.w600,
                         ),
 
-                        onSubmit: () async {
-                          setState(() {
-                            isConfirmed = true;
-                          });
+                          onSubmit: () async {
+                            setState(() {
+                              isConfirmed = true;
+                            });
 
-                          print("Trip Confirmed!");
-                        },
+                            final prefs = await SharedPreferences.getInstance();
+
+                            // ✅ Save basic trip data
+                            await prefs.setString("destination", selectedDestination);
+                            await prefs.setString("budget", budget ?? "0");
+                            await prefs.setString("groupName", groupName);
+
+                            // 🔥 Save members
+                            List<String> memberNames =
+                            members.map((e) => e.displayName ?? "No Name").toList();
+                            await prefs.setStringList("members", memberNames);
+
+                            // 🔥 Save dates (IMPORTANT)
+                            if (startDate != null) {
+                              await prefs.setString("startDate", startDate!.toIso8601String());
+                            }
+                            if (endDate != null) {
+                              await prefs.setString("endDate", endDate!.toIso8601String());
+                            }
+
+                            // 👉 Navigate
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const MyHomePage(),
+                              ),
+                            );
+                          }
                       );
                     },
                   ),

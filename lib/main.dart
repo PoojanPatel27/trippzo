@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:trippzo/Features/SplashScreen/SplashScreen.dart';
+import 'package:trippzo/Features/TripDashboard/Screens/balance.dart';
+import 'package:trippzo/Features/TripDashboard/Screens/expense.dart';
 import 'package:trippzo/Theme/app_theme.dart';
+
+// 👉 Import your screens
+
 
 void main() {
   runApp(const MyApp());
@@ -14,13 +19,9 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Trippzo',
       debugShowCheckedModeBanner: false,
-      theme:
-      // ThemeData(
-      //
-      //   colorScheme: .fromSeed(seedColor: Colors.deepPurple),
-      // ),
-      AppTheme.lightTheme,
+      theme: AppTheme.lightTheme,
 
+      // 🔥 Start with Splash
       home: Splashscreen(),
     );
   }
@@ -34,17 +35,60 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
+  int currentIndex = 0;
 
+  // 👉 Screens for each tab
+  final List<Widget> screens = [
+    Expense(),// Expenses
+    Balance(),
+    const Center(child: Text("Reports")),
+    const Center(child: Text("Chat")),
+    const Center(child: Text("Profile")),
+  ];
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
-      appBar: AppBar(
+      body: screens[currentIndex],
 
+      // 🔻 Bottom Navigation
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: currentIndex,
+
+        onTap: (index) {
+          setState(() {
+            currentIndex = index;
+          });
+        },
+
+        type: BottomNavigationBarType.fixed,
+
+        selectedItemColor: Colors.blue,
+        unselectedItemColor: Colors.grey,
+
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.receipt_long),
+            label: "Expenses",
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.account_balance_wallet),
+            label: "Balance",
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.pie_chart),
+            label: "Reports",
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.chat_bubble_outline),
+            label: "Chat",
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person_outline),
+            label: "Profile",
+          ),
+        ],
       ),
-      body: Container(),
-
     );
   }
 }
