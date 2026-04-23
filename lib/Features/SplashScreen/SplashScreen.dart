@@ -21,7 +21,6 @@ class _SplashscreenState extends State<Splashscreen> {
   }
 
   void navigateUser() async {
-    // 🔥 ALWAYS wait (for splash UI)
     await Future.delayed(const Duration(seconds: 3));
 
     final prefs = await SharedPreferences.getInstance();
@@ -30,7 +29,6 @@ class _SplashscreenState extends State<Splashscreen> {
     if (!mounted) return;
 
     if (destination != null && destination.isNotEmpty) {
-      // ✅ Existing user → Home
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
@@ -38,7 +36,6 @@ class _SplashscreenState extends State<Splashscreen> {
         ),
       );
     } else {
-      // ❌ New user → Onboarding
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(

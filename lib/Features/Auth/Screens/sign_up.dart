@@ -26,7 +26,7 @@ class SignUp extends StatelessWidget{
 
               const SizedBox(height: 30),
 
-              // 🔙 Back Button
+              // Back Button
               Align(
                 alignment: Alignment.centerLeft,
                 child: const CustomBackButton1(),
@@ -34,7 +34,7 @@ class SignUp extends StatelessWidget{
 
               const SizedBox(height: 40),
 
-              // 🔹 Title
+              // Title
               const CustomText(
                 text: "Sign up now",
                 size: 20,
@@ -53,17 +53,17 @@ class SignUp extends StatelessWidget{
 
               const SizedBox(height: 30),
 
-              // 🔹 Name
+              // Name
               const AuthTextField(hint: "Hello"),
 
               const SizedBox(height: 15),
 
-              // 🔹 Email
+              // Email
               const AuthTextField(hint: "hello123@gmail.com"),
 
               const SizedBox(height: 15),
 
-              // 🔹 Password
+              // Password
               const AuthTextField(
                 hint: "********",
                 isPassword: true,
@@ -71,7 +71,7 @@ class SignUp extends StatelessWidget{
 
               const SizedBox(height: 5),
 
-              // 🔹 Password hint
+              // Password hint
               Align(
                 alignment: Alignment.centerLeft,
                 child: CustomText(
@@ -83,7 +83,7 @@ class SignUp extends StatelessWidget{
 
               const SizedBox(height: 25),
 
-              // 🔹 Button
+              // Button
               CustomButton(
                 text: "Sign Up",
                 onPressed: () {
@@ -93,7 +93,7 @@ class SignUp extends StatelessWidget{
 
               const SizedBox(height: 30),
 
-              // 🔹 Divider
+              // Divider
               Container(
                 height: 1,
                 color: Colors.grey.shade400,
@@ -101,7 +101,7 @@ class SignUp extends StatelessWidget{
 
               const SizedBox(height: 20),
 
-              // 🔹 Already have account
+              // Already have account
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -121,7 +121,7 @@ class SignUp extends StatelessWidget{
 
               const SizedBox(height: 20),
 
-              // 🔹 Social Buttons
+              // Social Buttons
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: const [

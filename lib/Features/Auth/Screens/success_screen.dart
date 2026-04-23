@@ -15,7 +15,6 @@ class _SuccessScreenState extends State<SuccessScreen> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
 
     Future.delayed(Duration(seconds: 3),(){
@@ -33,7 +32,7 @@ class _SuccessScreenState extends State<SuccessScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
 
-              // 🔹 Success Icon
+              // Success Icon
               Container(
                 height: 120,
                 width: 120,
@@ -50,7 +49,7 @@ class _SuccessScreenState extends State<SuccessScreen> {
 
               const SizedBox(height: 25),
 
-              // 🔹 Title
+              // Title
               const CustomText(
                 text: "Register Success",
                 size: 18,
@@ -60,7 +59,7 @@ class _SuccessScreenState extends State<SuccessScreen> {
 
               const SizedBox(height: 10),
 
-              // 🔹 Subtitle
+              // Subtitle
               const CustomText(
                 text:
                 "Congratulation your Password has been\ncreated. Please login to get amazing\nexperience",

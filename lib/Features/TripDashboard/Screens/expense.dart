@@ -22,7 +22,7 @@ class _ExpenseState extends State<Expense> {
     loadData();
   }
 
-  // 🔥 Load everything
+  // Load everything
   void loadData() async {
     final prefs = await SharedPreferences.getInstance();
 
@@ -48,7 +48,7 @@ class _ExpenseState extends State<Expense> {
 
       String dateStr = map["date"] ?? "";
 
-      // ✅ DATE PARSING
+      // DATE PARSING
       DateTime? itemDate;
 
       if (dateStr.isNotEmpty && dateStr.contains("/")) {
@@ -77,7 +77,7 @@ class _ExpenseState extends State<Expense> {
 
       String paidBy = map["paidBy"] ?? "You";
 
-      // 🔥 IMPORTANT: ALWAYS ADD (TOTAL TRIP SPENT)
+      // IMPORTANT: ALWAYS ADD (TOTAL TRIP SPENT)
       total += amount;
 
       String category = map["category"] ?? "Expense";
@@ -95,7 +95,7 @@ class _ExpenseState extends State<Expense> {
     });
   }
 
-  // 🔥 Date label logic
+  // Date label logic
   String getDateLabel(DateTime date) {
     DateTime now = DateTime.now();
 
@@ -115,7 +115,7 @@ class _ExpenseState extends State<Expense> {
   Widget build(BuildContext context) {
     double remaining = totalBudget - spent;
 
-    // 🔥 SORT KEYS
+    //  SORT KEYS
     List<String> sortedKeys = groupedData.keys.toList();
 
     sortedKeys.sort((a, b) {
@@ -164,7 +164,7 @@ class _ExpenseState extends State<Expense> {
         child: Column(
           children: [
 
-            // 🔝 TOP BAR
+            // TOP BAR
             Padding(
               padding:
               const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
@@ -195,7 +195,7 @@ class _ExpenseState extends State<Expense> {
               ),
             ),
 
-            // 💰 BUDGET CARD
+            // BUDGET CARD
             Container(
               width: double.infinity,
               margin:
@@ -245,7 +245,7 @@ class _ExpenseState extends State<Expense> {
 
             const SizedBox(height: 10),
 
-            // 📋 LIST
+            // LIST
             Expanded(
               child: ListView(
                 children: sortedKeys.map((date) {
@@ -269,7 +269,7 @@ class _ExpenseState extends State<Expense> {
                             Text(date),
                             Text(
                               "-Rs.${total.toStringAsFixed(0)}",
-                              style: const TextStyle(color: Colors.red),
+                              style: const TextStyle(color: Colors.red,fontWeight: FontWeight.bold),
                             )
                           ],
                         ),
@@ -289,7 +289,7 @@ class _ExpenseState extends State<Expense> {
                           ),
                           trailing: Text(
                             "-Rs.${item["amount"].toStringAsFixed(0)}",
-                            style: const TextStyle(color: Colors.red),
+                            style: const TextStyle(color: Colors.red,fontWeight: FontWeight.bold),
                           ),
                         );
                       }).toList()

@@ -44,7 +44,7 @@ class _AddMembersScreenState extends State<AddMembersScreen> {
 
     setState(() {
       contacts = data;
-      isLoading = false; // ✅ stop loading
+      isLoading = false; // stop loading
     });
   }
 
@@ -65,7 +65,7 @@ class _AddMembersScreenState extends State<AddMembersScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            // 🔝 Header
+            // Header
             Padding(
               padding: const EdgeInsets.all(16),
               child: Row(
@@ -80,7 +80,7 @@ class _AddMembersScreenState extends State<AddMembersScreen> {
               ),
             ),
 
-            // 🔍 Search UI
+            // Search UI
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: TextField(
@@ -164,19 +164,19 @@ class _AddMembersScreenState extends State<AddMembersScreen> {
 
             const SizedBox(height: 10),
 
-            // 📋 Contact List
+            //  Contact List
             Expanded(
               child: isLoading
-              // 🔄 LOADING UI
+              // LOADING UI
                   ? const Center(
                 child: CircularProgressIndicator(),
               )
 
-              // ❌ EMPTY STATE
+              //  EMPTY STATE
                   : contacts.isEmpty
                   ? const Center(child: Text("No contacts found"))
 
-              // ✅ DATA LIST
+              // DATA LIST
                   : ListView.builder(
                 itemCount: contacts.length,
                 itemBuilder: (context, index) {
@@ -217,7 +217,7 @@ class _AddMembersScreenState extends State<AddMembersScreen> {
               ),
             ),
 
-            // 🔵 Button
+            // Button
             Padding(
               padding: const EdgeInsets.all(16),
               child: GestureDetector(

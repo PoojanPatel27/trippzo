@@ -16,7 +16,7 @@ class Animation3 extends StatelessWidget {
       body: Column(
         children: [
 
-          // 🔷 Top Image
+          // Top Image
           Expanded(
             flex: 6,
             child: ClipRRect(
@@ -32,7 +32,7 @@ class Animation3 extends StatelessWidget {
             ),
           ),
 
-          // 🔷 Bottom Content
+          // Bottom Content
           Expanded(
             flex: 4,
             child: Padding(
@@ -41,7 +41,7 @@ class Animation3 extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
 
-                  // 🔹 Title
+                  // Title
                   RichText(
                     textAlign: TextAlign.center,
                     text: const TextSpan(
@@ -66,7 +66,7 @@ class Animation3 extends StatelessWidget {
 
                   const SizedBox(height: 12),
 
-                  // 🔹 Description
+                  //  Description
                   const Text(
                     "To get the best of your adventure you just\nneed to leave and go where you like. we are\nwaiting for you.",
                     textAlign: TextAlign.center,
@@ -81,7 +81,7 @@ class Animation3 extends StatelessWidget {
 
                   const SizedBox(height: 25),
 
-                  // 🔹 Button (FINAL SCREEN)
+                  // Button (FINAL SCREEN)
                   SizedBox(
                     width: double.infinity,
                     height: 55,

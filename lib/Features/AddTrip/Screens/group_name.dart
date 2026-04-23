@@ -25,7 +25,7 @@ class _GroupNameState extends State<GroupName> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
           
-              // 🔙 Header
+              // Header
               Padding(
                 padding: const EdgeInsets.all(16),
                 child: Row(
@@ -41,7 +41,7 @@ class _GroupNameState extends State<GroupName> {
                 ),
               ),
           
-              // ✏️ Input
+              // Input
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: TextField(
@@ -60,11 +60,11 @@ class _GroupNameState extends State<GroupName> {
                 ),
               ),
           
-              // 🔵 Create button
+              //  Create button
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: GestureDetector(
-                  // ✅ FIXED CREATE
+                  // FIXED CREATE
                   onTap: () {
                     Navigator.pop(context); // close GroupName
           
@@ -92,7 +92,7 @@ class _GroupNameState extends State<GroupName> {
           
               const SizedBox(height: 20),
           
-              // 👥 Members count
+              // Members count
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Text(
@@ -103,7 +103,7 @@ class _GroupNameState extends State<GroupName> {
           
               const SizedBox(height: 10),
           
-              // 👤 Members list
+              // Members list
               SizedBox(
                 height: 90,
                 child: ListView.builder(

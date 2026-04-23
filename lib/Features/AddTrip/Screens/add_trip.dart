@@ -48,7 +48,7 @@ class _AddTripState extends State<AddTrip> {
               children: [
                 const SizedBox(height: 20),
 
-                // 🔙 Header
+                // Header
                 Row(
                   children: const [
                     CustomBackButton1(),
@@ -73,7 +73,7 @@ class _AddTripState extends State<AddTrip> {
 
                 const SizedBox(height: 30),
 
-                // 📍 Destination
+                //  Destination
                 TripInputTile(
                   text: selectedDestination,
                   onTap: () async {
@@ -94,7 +94,7 @@ class _AddTripState extends State<AddTrip> {
 
                 const SizedBox(height: 15),
 
-                // 📅 Date
+                // Date
                 TripInputTile(
                   text: startDate == null
                       ? "Select your Date ?"
@@ -121,7 +121,7 @@ class _AddTripState extends State<AddTrip> {
 
                 const SizedBox(height: 15),
 
-                // 👥 Members (INPUT FIELD ONLY INITIALLY)
+                // Members (INPUT FIELD ONLY INITIALLY)
                 TripInputTile(
                   text: groupName.isEmpty
                       ? "Add members ?"
@@ -145,7 +145,7 @@ class _AddTripState extends State<AddTrip> {
 
                 const SizedBox(height: 10),
 
-                // 🔥 SHOW ONLY AFTER SELECTION
+                // SHOW ONLY AFTER SELECTION
                 if (members.isNotEmpty)
                   GestureDetector(
                     onTap: () async {
@@ -186,7 +186,7 @@ class _AddTripState extends State<AddTrip> {
 
                           const SizedBox(height: 10),
 
-                          // 🔥 SCROLLABLE MEMBERS LIST
+                          // SCROLLABLE MEMBERS LIST
                           SizedBox(
                             height: 120,
                             child: ListView.builder(
@@ -232,7 +232,7 @@ class _AddTripState extends State<AddTrip> {
 
                           const SizedBox(height: 8),
 
-                          // ➕ Add more
+                          // Add more
                           const Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
@@ -255,7 +255,7 @@ class _AddTripState extends State<AddTrip> {
 
                 const SizedBox(height: 15),
 
-                // 💰 Budget
+                // Budget
                 TripInputTile(
                   text: budget == null
                       ? "Add Budget ?"
@@ -297,17 +297,17 @@ class _AddTripState extends State<AddTrip> {
 
                             final prefs = await SharedPreferences.getInstance();
 
-                            // ✅ Save basic trip data
+                            // Save basic trip data
                             await prefs.setString("destination", selectedDestination);
                             await prefs.setString("budget", budget ?? "0");
                             await prefs.setString("groupName", groupName);
 
-                            // 🔥 Save members
+                            // Save members
                             List<String> memberNames =
                             members.map((e) => e.displayName ?? "No Name").toList();
                             await prefs.setStringList("members", memberNames);
 
-                            // 🔥 Save dates (IMPORTANT)
+                            // Save dates (IMPORTANT)
                             if (startDate != null) {
                               await prefs.setString("startDate", startDate!.toIso8601String());
                             }
@@ -315,7 +315,7 @@ class _AddTripState extends State<AddTrip> {
                               await prefs.setString("endDate", endDate!.toIso8601String());
                             }
 
-                            // 👉 Navigate
+                            // Navigate
                             Navigator.pushReplacement(
                               context,
                               MaterialPageRoute(

@@ -90,7 +90,7 @@ class _SelectDateState extends State<SelectDate> {
     startDate = widget.initialStart;
     endDate = widget.initialEnd;
 
-    // 🔥 Set calendar to selected month if exists
+    // Set calendar to selected month if exists
     if (startDate != null) {
       baseMonth = DateTime(startDate!.year, startDate!.month);
     }
@@ -105,7 +105,7 @@ class _SelectDateState extends State<SelectDate> {
       body: SafeArea(
         child: Column(
           children: [
-            // 🔽 Scroll
+            // Scroll
             Expanded(
               child: SingleChildScrollView(
                 child: Padding(
@@ -130,14 +130,14 @@ class _SelectDateState extends State<SelectDate> {
 
                       const SizedBox(height: 15),
 
-                      // 🔵 FIRST MONTH
+                      // FIRST MONTH
                       buildMonthHeader(baseMonth),
                       buildWeekDays(),
                       buildCalendar(generateMonth(baseMonth)),
 
                       const SizedBox(height: 20),
 
-                      // 🔵 SECOND MONTH
+                      // SECOND MONTH
                       buildMonthHeader(secondMonth),
                       buildWeekDays(),
                       buildCalendar(generateMonth(secondMonth)),
@@ -147,7 +147,7 @@ class _SelectDateState extends State<SelectDate> {
               ),
             ),
 
-            // 🔽 Bottom
+            // Bottom
             Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -182,7 +182,7 @@ class _SelectDateState extends State<SelectDate> {
     );
   }
 
-  // 🔷 HEADER WITH NAVIGATION
+  // HEADER WITH NAVIGATION
   Widget buildMonthHeader(DateTime month) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,

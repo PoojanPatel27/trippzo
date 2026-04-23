@@ -66,7 +66,7 @@ class OtpVerification extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // 🔹 OTP Boxes
+                    // OTP Boxes
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -82,7 +82,7 @@ class OtpVerification extends StatelessWidget {
 
                     const SizedBox(height: 20),
 
-                    // 🔹 Resend Text
+                    // Resend Text
                     const CustomText(
                       text: "Don’t receive an OTP ?",
                       size: 13,
@@ -100,7 +100,7 @@ class OtpVerification extends StatelessWidget {
 
                     const SizedBox(height: 25),
 
-                    // 🔹 Submit Button (white style)
+                    // Submit Button (white style)
                     SizedBox(
                       width: double.infinity,
                       height: 55,

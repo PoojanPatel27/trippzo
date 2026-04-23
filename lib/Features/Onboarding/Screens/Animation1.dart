@@ -14,7 +14,7 @@ class Animation1 extends StatelessWidget {
       body: Column(
         children: [
 
-          // 🔷 Top Image Section
+          // Top Image Section
           Expanded(
             flex: 6,
             child: ClipRRect(

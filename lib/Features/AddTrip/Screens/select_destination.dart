@@ -29,7 +29,7 @@ class _SelectDestinationState extends State<SelectDestination> {
 
               const SizedBox(height: 20),
 
-              // 🔹 Profile
+              // Profile
               Row(
                 children: [
                   const CircleAvatar(
@@ -56,7 +56,7 @@ class _SelectDestinationState extends State<SelectDestination> {
 
               const SizedBox(height: 20),
 
-              // 🔹 Title
+              // Title
               RichText(
                 text: const TextSpan(
                   style: TextStyle(
@@ -106,7 +106,7 @@ class _SelectDestinationState extends State<SelectDestination> {
 
               const SizedBox(height: 15),
 
-              // 🔥 SLIDER WITH CALLBACK
+              // SLIDER WITH CALLBACK
               DestinationSlider(
                 onChanged: (title) {
                   selectedTitle = title;
@@ -115,7 +115,7 @@ class _SelectDestinationState extends State<SelectDestination> {
 
               const Spacer(),
 
-              // 🔥 RETURN VALUE
+              // RETURN VALUE
               CustomButton(
                 text: "Select",
                 onPressed: () {

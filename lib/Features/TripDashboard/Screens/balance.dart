@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:trippzo/Common/Widgets/Custom_button.dart';
 
 class Balance extends StatefulWidget {
   const Balance({super.key});
@@ -12,7 +13,7 @@ class _BalanceState extends State<Balance> {
   List<Map<String, dynamic>> balances = [];
   double totalYouPaid = 0;
 
-  List<Map<String, dynamic>> youOwe = []; // ✅ NEW
+  List<Map<String, dynamic>> youOwe = [];
   double totalYouOwe = 0;
 
   @override
@@ -21,7 +22,7 @@ class _BalanceState extends State<Balance> {
     calculateBalance();
   }
 
-  // 🔥 MAIN LOGIC
+  //  MAIN LOGIC
   void calculateBalance() async {
     final prefs = await SharedPreferences.getInstance();
 
@@ -55,12 +56,11 @@ class _BalanceState extends State<Balance> {
         }
       }
 
-      double amount =
-          double.tryParse(map["amount"] ?? "0") ?? 0;
+      double amount = double.tryParse(map["amount"] ?? "0") ?? 0;
 
       String paidBy = map["paidBy"] ?? "You";
 
-// 🔥 SAFE SPLIT PARSE
+      //  SAFE SPLIT PARSE
       Map<String, double> splitData = {};
       String splitDataString = map["splitData"] ?? "";
 
@@ -71,15 +71,14 @@ class _BalanceState extends State<Balance> {
           int i = part.indexOf(":");
           if (i != -1) {
             String name = part.substring(0, i);
-            double val =
-                double.tryParse(part.substring(i + 1)) ?? 0;
+            double val = double.tryParse(part.substring(i + 1)) ?? 0;
 
             splitData[name] = val;
           }
         }
       }
 
-// 🔥 CALCULATE lenderGets (CORRECT)
+      //  CALCULATE lenderGets (CORRECT)
       double lenderGets = 0;
       splitData.forEach((member, value) {
         if (member != paidBy) {
@@ -87,7 +86,7 @@ class _BalanceState extends State<Balance> {
         }
       });
 
-// 🔥 YOU PAID
+      //  YOU PAID
       if (paidBy == "You") {
         double validLent = 0;
 
@@ -97,13 +96,12 @@ class _BalanceState extends State<Balance> {
           if (settled.contains(member)) return;
 
           owes[member] = (owes[member] ?? 0) + value;
-          validLent += value; // ✅ ONLY ACTIVE MEMBERS
+          validLent += value;
         });
 
-        totalPaidByYou += validLent; // ✅ FIXED
+        totalPaidByYou += validLent;
       }
-
-// 🔥 SOMEONE ELSE PAID
+      //  SOMEONE ELSE PAID
       else {
         double yourShare = splitData["You"] ?? 0;
 
@@ -111,9 +109,6 @@ class _BalanceState extends State<Balance> {
           owes[paidBy] = (owes[paidBy] ?? 0) - yourShare;
         }
       }
-
-
-
     }
 
     List<Map<String, dynamic>> temp = [];
@@ -127,17 +122,11 @@ class _BalanceState extends State<Balance> {
       if (settled.contains(member)) return;
 
       if (value > 0) {
-        // ✅ they owe you
-        temp.add({
-          "name": member,
-          "amount": value,
-        });
+        //  they owe you
+        temp.add({"name": member, "amount": value});
       } else if (value < 0) {
-        // ✅ you owe them
-        tempOwe.add({
-          "name": member,
-          "amount": value.abs(),
-        });
+        //  you owe them
+        tempOwe.add({"name": member, "amount": value.abs()});
 
         oweTotal += value.abs();
       }
@@ -145,13 +134,13 @@ class _BalanceState extends State<Balance> {
 
     setState(() {
       balances = temp;
-      youOwe = tempOwe; // ✅ NEW
+      youOwe = tempOwe; //  NEW
       totalYouPaid = totalPaidByYou;
-      totalYouOwe = oweTotal; // ✅ NEW
+      totalYouOwe = oweTotal; //  NEW
     });
   }
 
-  // 🔥 SETTLE POPUP
+  //  SETTLE POPUP
   void showSettleUpDialog() {
     showDialog(
       context: context,
@@ -171,70 +160,72 @@ class _BalanceState extends State<Balance> {
                 child: balances.isEmpty
                     ? const Text("No debts")
                     : Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: balances.map((item) {
-                    return GestureDetector(
-                      onTap: () async {
-                        final prefs =
-                        await SharedPreferences.getInstance();
+                        mainAxisSize: MainAxisSize.min,
+                        children: balances.map((item) {
+                          return GestureDetector(
+                            onTap: () async {
+                              final prefs =
+                                  await SharedPreferences.getInstance();
 
-                        List<String> settled =
-                            prefs.getStringList("settled") ?? [];
+                              List<String> settled =
+                                  prefs.getStringList("settled") ?? [];
 
-                        // 🔥 SAVE ONLY NAME
-                        String key = item["name"];
+                              //  SAVE ONLY NAME
+                              String key = item["name"];
 
-                        if (!settled.contains(key)) {
-                          settled.add(key);
-                        }
+                              if (!settled.contains(key)) {
+                                settled.add(key);
+                              }
 
-                        await prefs.setStringList("settled", settled);
-                        calculateBalance();
+                              await prefs.setStringList("settled", settled);
+                              calculateBalance();
 
-                        // 🔥 update instantly
-                        // setState(() {
-                        //   totalYouPaid -= item["amount"];
-                        //   balances.remove(item);
-                        // });
+                              //  update instantly
+                              // setState(() {
+                              //   totalYouPaid -= item["amount"];
+                              //   balances.remove(item);
+                              // });
 
-                        setModalState(() {});
-                      },
-                      child: Padding(
-                        padding:
-                        const EdgeInsets.symmetric(vertical: 8),
-                        child: Row(
-                          children: [
-                            const CircleAvatar(),
-                            const SizedBox(width: 10),
-                            Expanded(
-                              child: Text(
-                                "${item["name"]} has paid you",
-                                style: const TextStyle(
-                                    fontWeight: FontWeight.w500),
+                              setModalState(() {});
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 8),
+                              child: Row(
+                                children: [
+                                  const CircleAvatar(),
+                                  const SizedBox(width: 10),
+                                  Expanded(
+                                    child: Text(
+                                      "${item["name"]} has paid you",
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ),
+                                  Text(
+                                    "Rs.${item["amount"].toStringAsFixed(0)}",
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                            Text(
-                              "Rs.${item["amount"].toStringAsFixed(0)}",
-                              style: const TextStyle(
-                                  fontWeight: FontWeight.bold),
-                            )
-                          ],
-                        ),
+                          );
+                        }).toList(),
                       ),
-                    );
-                  }).toList(),
-                ),
               ),
               actions: [
                 SizedBox(
                   width: double.infinity,
-                  child: ElevatedButton(
+                  child: CustomButton(
+                    text: "OK",
                     onPressed: () {
                       Navigator.pop(context);
                     },
-                    child: const Text("OK"),
+                    height: 40,
                   ),
-                )
+                ),
               ],
             );
           },
@@ -251,32 +242,27 @@ class _BalanceState extends State<Balance> {
       body: SafeArea(
         child: Column(
           children: [
-
-            // 🔝 HEADER
+            //  HEADER
             Padding(
               padding: const EdgeInsets.all(16),
               child: Row(
-                mainAxisAlignment:
-                MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: const [
                   Text(
                     "Balance",
-                    style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold),
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   ),
                   CircleAvatar(
                     backgroundColor: Colors.black,
-                    child: Icon(Icons.notifications,
-                        color: Colors.white),
-                  )
+                    child: Icon(Icons.notifications, color: Colors.white),
+                  ),
                 ],
               ),
             ),
 
             const SizedBox(height: 10),
 
-            // 👤 YOU CARD
+            //  YOU CARD
             Column(
               children: [
                 Row(
@@ -287,7 +273,7 @@ class _BalanceState extends State<Balance> {
                     Text(
                       "You lent Rs.${totalYouPaid.toStringAsFixed(0)}",
                       style: const TextStyle(fontWeight: FontWeight.w500),
-                    )
+                    ),
                   ],
                 ),
 
@@ -299,9 +285,12 @@ class _BalanceState extends State<Balance> {
                     const CircleAvatar(radius: 30),
                     const SizedBox(width: 10),
                     Text(
-                      "You owe Rs.${totalYouOwe.toStringAsFixed(0)}", // ✅ NEW
-                      style: const TextStyle(fontWeight: FontWeight.w500, color: Colors.red),
-                    )
+                      "You owe Rs.${totalYouOwe.toStringAsFixed(0)}", //  NEW
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w500,
+                        color: Colors.red,
+                      ),
+                    ),
                   ],
                 ),
               ],
@@ -309,12 +298,11 @@ class _BalanceState extends State<Balance> {
 
             const SizedBox(height: 20),
 
-            // 🔽 LIST
+            //  LIST
             Expanded(
               child: ListView(
                 children: [
-
-                  // ✅ PEOPLE WHO OWE YOU
+                  // PEOPLE WHO OWE YOU
                   ...balances.map((item) {
                     return ListTile(
                       leading: const CircleAvatar(),
@@ -325,7 +313,7 @@ class _BalanceState extends State<Balance> {
                     );
                   }).toList(),
 
-                  // ✅ PEOPLE YOU OWE
+                  //  PEOPLE YOU OWE
                   ...youOwe.map((item) {
                     return ListTile(
                       leading: const CircleAvatar(),
@@ -336,19 +324,19 @@ class _BalanceState extends State<Balance> {
                       ),
                     );
                   }).toList(),
-
                 ],
               ),
             ),
 
-            // 🔘 BUTTON
+            //  BUTTON
             Padding(
               padding: const EdgeInsets.all(16),
               child: SizedBox(
                 width: double.infinity,
-                child: ElevatedButton(
+                child: CustomButton(
+                  text: "Settle Up Debts",
                   onPressed: showSettleUpDialog,
-                  child: const Text("Settle Up Debts"),
+                  height: 40,
                 ),
               ),
             ),

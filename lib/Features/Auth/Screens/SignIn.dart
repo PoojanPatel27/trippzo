@@ -18,11 +18,11 @@ class Signin extends StatelessWidget {
       backgroundColor: AppColors.background,
 
       body: SafeArea(
-        child: SingleChildScrollView( // ✅ FIX
+        child: SingleChildScrollView(
           padding: EdgeInsets.only(
             left: 20,
             right: 20,
-            bottom: MediaQuery.of(context).viewInsets.bottom, // ✅ keyboard fix
+            bottom: MediaQuery.of(context).viewInsets.bottom,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -30,7 +30,7 @@ class Signin extends StatelessWidget {
 
               const SizedBox(height: 30),
 
-              // 🔙 Back Button
+              // Back Button
               Align(
                 alignment: Alignment.centerLeft,
                 child: CustomBackButton1()
@@ -38,7 +38,7 @@ class Signin extends StatelessWidget {
 
               const SizedBox(height: 40),
 
-              // 🔹 Title
+              // Title
               const CustomText(
                 text: "Sign in now",
                 size: 22,
@@ -55,12 +55,12 @@ class Signin extends StatelessWidget {
 
               const SizedBox(height: 30),
 
-              // 🔹 Email
+              // Email
               const AuthTextField(hint: "hello123@gmail.com"),
 
               const SizedBox(height: 15),
 
-              // 🔹 Password
+              // Password
               const AuthTextField(
                 hint: "********",
                 isPassword: true,
@@ -68,7 +68,7 @@ class Signin extends StatelessWidget {
 
               const SizedBox(height: 10),
 
-              // 🔹 Forgot Password
+              // Forgot Password
               Align(
                 alignment: Alignment.centerRight,
                 child: InkWell(
@@ -86,7 +86,7 @@ class Signin extends StatelessWidget {
 
               const SizedBox(height: 25),
 
-              // 🔹 Button
+              // Button
               CustomButton(
                 text: "Sign in",
                 onPressed: () {},
@@ -94,7 +94,7 @@ class Signin extends StatelessWidget {
 
               const SizedBox(height: 30),
 
-              // 🔹 Divider
+              // Divider
               Container(
                 height: 1,
                 color: Colors.grey.shade400,
@@ -102,7 +102,7 @@ class Signin extends StatelessWidget {
 
               const SizedBox(height: 20),
 
-              // 🔹 Sign Up
+              // Sign Up
               InkWell(
                 onTap: () {
                   Navigator.push(
@@ -130,7 +130,7 @@ class Signin extends StatelessWidget {
 
               const SizedBox(height: 20),
 
-              // 🔹 Social Login
+              // Social Login
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: const [

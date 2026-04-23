@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:trippzo/Common/Widgets/Custom_button.dart';
 
 class AddExpense extends StatefulWidget {
   const AddExpense({super.key});
@@ -66,7 +67,7 @@ class _AddExpenseState extends State<AddExpense> {
     }
   }
 
-  // 🔢 Amount input
+  // Amount input
   void enterAmount() {
     TextEditingController controller = TextEditingController();
 
@@ -75,11 +76,11 @@ class _AddExpenseState extends State<AddExpense> {
       builder: (_) {
         return Padding(
           padding: EdgeInsets.only(
-            bottom: MediaQuery.of(context).viewInsets.bottom, // 🔥 KEY FIX
+            bottom: MediaQuery.of(context).viewInsets.bottom,
           ),
           child: AlertDialog(
             title: const Text("Enter Amount"),
-            content: SingleChildScrollView( // 🔥 prevents overflow
+            content: SingleChildScrollView(
               child: TextField(
                 controller: controller,
                 keyboardType: TextInputType.number,
@@ -107,7 +108,7 @@ class _AddExpenseState extends State<AddExpense> {
     );
   }
 
-  // 📅 Date picker (WITH RANGE)
+  //  Date picker (WITH RANGE)
   void pickDate() async {
     final prefs = await SharedPreferences.getInstance();
 
@@ -115,7 +116,6 @@ class _AddExpenseState extends State<AddExpense> {
     String? end = prefs.getString("endDate");
 
     if (start == null || end == null) {
-      // fallback (today)
       DateTime now = DateTime.now();
 
       DateTime? picked = await showDatePicker(
@@ -152,7 +152,7 @@ class _AddExpenseState extends State<AddExpense> {
     }
   }
 
-  // 👤 Paid By
+  //  Paid By
   void selectPaidBy() {
     showModalBottomSheet(
       context: context,
@@ -209,7 +209,7 @@ class _AddExpenseState extends State<AddExpense> {
     );
   }
 
-  // 📝 Note
+  //  Note
   void enterNote() {
     TextEditingController controller =
     TextEditingController(text: note);
@@ -262,6 +262,54 @@ class _AddExpenseState extends State<AddExpense> {
     });
   }
 
+  void pickImageFromCamera() async {
+    final picker = ImagePicker();
+
+    final picked = await picker.pickImage(
+      source: ImageSource.camera,
+      imageQuality: 80,
+    );
+
+    if (picked == null) return;
+
+    setState(() {
+      selectedImage = File(picked.path);
+    });
+  }
+
+  void showImagePickerOptions() {
+    showModalBottomSheet(
+      context: context,
+      builder: (_) {
+        return SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+
+              ListTile(
+                leading: Icon(Icons.camera_alt),
+                title: Text("Camera"),
+                onTap: () {
+                  Navigator.pop(context);
+                  pickImageFromCamera();
+                },
+              ),
+
+              ListTile(
+                leading: Icon(Icons.photo),
+                title: Text("Gallery"),
+                onTap: () {
+                  Navigator.pop(context);
+                  pickImageFromGallery();
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
   String getCategoryName() {
     switch (selectedCategory) {
       case 0:
@@ -282,7 +330,22 @@ class _AddExpenseState extends State<AddExpense> {
   void saveExpense() async {
     final prefs = await SharedPreferences.getInstance();
 
-    // 🔥 RESET OLD SETTLEMENTS
+    // VALIDATION
+    if (amount.isEmpty || amount == "0.00" || amount == "0") {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Please enter amount")),
+      );
+      return;
+    }
+
+    if (selectedDate.isEmpty || selectedDate == "Today") {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Please select date")),
+      );
+      return;
+    }
+
+    // RESET OLD SETTLEMENTS
     await prefs.remove("settled");
 
     List<String> expenses = prefs.getStringList("expenses") ?? [];
@@ -292,7 +355,7 @@ class _AddExpenseState extends State<AddExpense> {
 
     Map<String, double> splitData = {};
 
-    // ✅ EVEN SPLIT
+    // EVEN SPLIT
     if (splitType == "Evenly") {
       double perHead =
       members.isEmpty ? 0 : totalAmount / members.length;
@@ -302,7 +365,7 @@ class _AddExpenseState extends State<AddExpense> {
       }
     }
 
-    // ✅ UNEVEN SPLIT
+    // UNEVEN SPLIT
     else {
       double perHead = selectedMembers.isEmpty
           ? 0
@@ -312,13 +375,13 @@ class _AddExpenseState extends State<AddExpense> {
         splitData[m] = perHead;
       }
 
-      // 🔥 IMPORTANT: ensure You exists
+      //  IMPORTANT: ensure You exists
       if (!splitData.containsKey("You")) {
         splitData["You"] = 0;
       }
     }
 
-    // 🔥 ✅ CALCULATE lenderGets BEFORE saving
+    // CALCULATE lenderGets BEFORE saving
     double lenderGets = 0;
 
     splitData.forEach((member, value) {
@@ -327,7 +390,7 @@ class _AddExpenseState extends State<AddExpense> {
       }
     });
 
-    // 🔥 Convert to string
+    //  Convert to string
     String splitDataString = splitData.entries
         .map((e) => "${e.key}:${e.value}")
         .join(",");
@@ -338,7 +401,7 @@ class _AddExpenseState extends State<AddExpense> {
       "paidBy": paidBy,
       "splitType": splitType,
       "splitData": splitDataString,
-      "lenderGets": lenderGets.toString(), // ✅ NOW CORRECT
+      "lenderGets": lenderGets.toString(), //  NOW CORRECT
       "note": note,
       "location": location,
       "image": selectedImage?.path ?? "",
@@ -353,7 +416,7 @@ class _AddExpenseState extends State<AddExpense> {
   }
 
 
-  // 🔽 Split Bottom Sheet (UNCHANGED)
+  //  Split Bottom Sheet (UNCHANGED)
   void openSplitBottomSheet() {
     showModalBottomSheet(
       context: context,
@@ -390,7 +453,7 @@ class _AddExpenseState extends State<AddExpense> {
 
                   const SizedBox(height: 15),
 
-                  // 🔘 Toggle
+                  // Toggle
                   Container(
                     decoration: BoxDecoration(
                       color: Colors.grey.shade200,
@@ -464,7 +527,7 @@ class _AddExpenseState extends State<AddExpense> {
 
                   const SizedBox(height: 15),
 
-                  // 🔥 EVENLY → SHOW ALL MEMBERS WITH AMOUNT
+                  // EVENLY → SHOW ALL MEMBERS WITH AMOUNT
                   if (tempType == "Evenly")
                     SizedBox(
                       height: 250,
@@ -487,7 +550,7 @@ class _AddExpenseState extends State<AddExpense> {
                       ),
                     ),
 
-                  // 🔥 UNEVENLY → SELECT MEMBERS
+                  // UNEVENLY → SELECT MEMBERS
                   if (tempType == "Unevenly")
                     SizedBox(
                       height: 250,
@@ -521,7 +584,7 @@ class _AddExpenseState extends State<AddExpense> {
 
                   const SizedBox(height: 10),
 
-                  // ✅ BUTTON
+                  // BUTTON
                   ElevatedButton(
                     onPressed: () {
                       setState(() {
@@ -657,13 +720,12 @@ class _AddExpenseState extends State<AddExpense> {
 
             const Divider(),
 
-            // 🔽 ONLY THESE ROWS UPDATED (UI SAME)
+            //  ONLY THESE ROWS UPDATED (UI SAME)
             Expanded(
-              child: SingleChildScrollView( // ✅ FIX
+              child: SingleChildScrollView( //  FIX
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Column(
                   children: [
-
                     _row("Date", selectedDate, pickDate),
                     _row("Paid", paidBy, selectPaidBy),
                     _row("Split", splitOption, openSplitBottomSheet),
@@ -680,17 +742,14 @@ class _AddExpenseState extends State<AddExpense> {
                     _row(
                       "Photo",
                       selectedImage == null ? "tap to add photo" : "Photo added",
-                      pickImageFromGallery,
+                      showImagePickerOptions,
                     ),
 
                     const SizedBox(height: 20),
 
                     SizedBox(
                       width: double.infinity,
-                      child: ElevatedButton(
-                        onPressed: saveExpense,
-                        child: const Text("Save Expense"),
-                      ),
+                      child: CustomButton(text: "Save Expense", onPressed: saveExpense,height: 40),
                     ),
 
                     const SizedBox(height: 20),

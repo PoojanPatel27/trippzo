@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:trippzo/Features/SplashScreen/SplashScreen.dart';
 import 'package:trippzo/Features/TripDashboard/Screens/balance.dart';
+import 'package:trippzo/Features/TripDashboard/Screens/chat.dart';
 import 'package:trippzo/Features/TripDashboard/Screens/expense.dart';
+import 'package:trippzo/Features/TripDashboard/Screens/profile.dart';
+import 'package:trippzo/Features/TripDashboard/Screens/report_screen.dart';
 import 'package:trippzo/Theme/app_theme.dart';
 
 // 👉 Import your screens
@@ -21,7 +24,7 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
 
-      // 🔥 Start with Splash
+      // Start with Splash
       home: Splashscreen(),
     );
   }
@@ -37,13 +40,13 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   int currentIndex = 0;
 
-  // 👉 Screens for each tab
+  // Screens for each tab
   final List<Widget> screens = [
     Expense(),// Expenses
     Balance(),
-    const Center(child: Text("Reports")),
-    const Center(child: Text("Chat")),
-    const Center(child: Text("Profile")),
+    ReportScreen(),
+    Chat(),
+    Profile(), 
   ];
 
   @override
@@ -51,7 +54,7 @@ class _MyHomePageState extends State<MyHomePage> {
     return Scaffold(
       body: screens[currentIndex],
 
-      // 🔻 Bottom Navigation
+      //  Bottom Navigation
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: currentIndex,
 
